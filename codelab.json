@@ -1,0 +1,34 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-01-27T12:00:00+00:00",
+  "id": "php-conditionals-booleans-codelab",
+  "duration": 50,
+  "title": "Conditionals and Booleans in PHP",
+  "summary": "Learn how to make decisions in your PHP code using conditional statements, boolean logic, and real-world examples",
+  "source": "php-conditionals-booleans-codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "php",
+    "web-development",
+    "programming"
+  ],
+  "tags": [
+    "php",
+    "conditionals",
+    "booleans",
+    "if-else",
+    "switch",
+    "web-development",
+    "programming"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "php-conditionals-booleans-codelab"
+}
+

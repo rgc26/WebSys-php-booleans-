@@ -1,0 +1,518 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Conditionals and Booleans in PHP</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success { color: #1e8e3e; }
+    .error { color: red; }
+    #done, #arrow-back { display: none !important; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid="" codelab-ga4id="" id="php-conditionals-booleans-codelab" title="Conditionals and Booleans in PHP" environment="web" feedback-link="https://github.com/your-repo">
+    
+    <google-codelab-step label="Overview" duration="3">
+      <p>Welcome to the world of PHP conditionals and booleans! This is where your PHP code becomes intelligent - where it can make decisions, respond to different situations, and create dynamic behavior.</p>
+      
+      <p>In this codelab, you'll learn how to use conditional statements to control the flow of your programs, work with boolean values, and apply these concepts to real-world scenarios.</p>
+      
+      <p><strong>What you'll learn:</strong></p>
+      <ul>
+        <li>Understanding boolean values and logical operators</li>
+        <li>Using if, else if, and else statements</li>
+        <li>Working with switch statements</li>
+        <li>Ternary operators for concise conditionals</li>
+        <li>Real-world applications and examples</li>
+        <li>Best practices and common patterns</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Understanding Booleans" duration="5">
+      <p>Booleans are the foundation of decision-making in programming. They represent two possible values: <code>true</code> or <code>false</code>.</p>
+      
+      <h2 is-upgraded>Boolean Values</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $isLoggedIn = true;
+    $isAdmin = false;
+    $hasPermission = true;
+    
+    echo "Is logged in: " . ($isLoggedIn ? "Yes" : "No") . "&lt;br&gt;";
+    echo "Is admin: " . ($isAdmin ? "Yes" : "No") . "&lt;br&gt;";
+    echo "Has permission: " . ($hasPermission ? "Yes" : "No") . "&lt;br&gt;";
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Boolean Expressions</h2>
+      <p>Boolean expressions evaluate to true or false:</p>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $age = 25;
+    $isAdult = $age >= 18;        // true
+    $isTeenager = $age >= 13 && $age <= 19;  // false
+    $isSenior = $age >= 65;       // false
+    
+    echo "Is adult: " . ($isAdult ? "Yes" : "No") . "&lt;br&gt;";
+    echo "Is teenager: " . ($isTeenager ? "Yes" : "No") . "&lt;br&gt;";
+    echo "Is senior: " . ($isSenior ? "Yes" : "No") . "&lt;br&gt;";
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="If Statements" duration="6">
+      <p>If statements are the most basic form of conditional logic. They allow your code to execute different blocks based on whether a condition is true or false.</p>
+      
+      <h2 is-upgraded>Basic If Statement</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $temperature = 75;
+    
+    if ($temperature > 80) {
+        echo "It's hot outside!&lt;br&gt;";
+        echo "Remember to stay hydrated!&lt;br&gt;";
+    }
+    
+    echo "Have a great day!&lt;br&gt;";
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Real-World Example: User Authentication</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Simulate user login
+    $username = "john_doe";
+    $password = "secret123";
+    $storedPassword = "secret123";  // In real app, this would be hashed
+    
+    if ($password === $storedPassword) {
+        echo "Welcome back, $username!&lt;br&gt;";
+        echo "You have successfully logged in.&lt;br&gt;";
+        
+        // Set session variables
+        $isLoggedIn = true;
+        $lastLogin = date('Y-m-d H:i:s');
+        
+        echo "Last login: $lastLogin&lt;br&gt;";
+    }
+    
+    echo "Session status: " . ($isLoggedIn ? "Active" : "Inactive") . "&lt;br&gt;";
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="If-Else Statements" duration="6">
+      <p>If-else statements allow you to handle both the true and false cases of a condition.</p>
+      
+      <h2 is-upgraded>Basic If-Else Structure</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $age = 17;
+    
+    if ($age >= 18) {
+        echo "You are an adult.&lt;br&gt;";
+        echo "You can vote and drive.&lt;br&gt;";
+    } else {
+        echo "You are a minor.&lt;br&gt;";
+        echo "You need parental consent for many activities.&lt;br&gt;";
+    }
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Real-World Example: E-commerce Discount System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $orderTotal = 150.00;
+    $isFirstTimeCustomer = true;
+    $hasLoyaltyCard = false;
+    
+    if ($orderTotal >= 100) {
+        if ($isFirstTimeCustomer) {
+            $discount = $orderTotal * 0.15;  // 15% discount
+            echo "First-time customer discount: 15%&lt;br&gt;";
+        } elseif ($hasLoyaltyCard) {
+            $discount = $orderTotal * 0.10;  // 10% discount
+            echo "Loyalty card discount: 10%&lt;br&gt;";
+        } else {
+            $discount = $orderTotal * 0.05;  // 5% discount
+            echo "Standard discount: 5%&lt;br&gt;";
+        }
+        
+        $finalTotal = $orderTotal - $discount;
+        echo "Original total: $" . number_format($orderTotal, 2) . "&lt;br&gt;";
+        echo "Discount: $" . number_format($discount, 2) . "&lt;br&gt;";
+        echo "Final total: $" . number_format($finalTotal, 2) . "&lt;br&gt;";
+    } else {
+        echo "Order total: $" . number_format($orderTotal, 2) . "&lt;br&gt;";
+        echo "No discount applied. Spend $" . number_format(100 - $orderTotal, 2) . " more for a discount!&lt;br&gt;";
+    }
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Else If Statements" duration="6">
+      <p>Else if statements allow you to check multiple conditions in sequence.</p>
+      
+      <h2 is-upgraded>Multiple Conditions</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $grade = 87;
+    
+    if ($grade >= 90) {
+        echo "Grade: A (Excellent!)&lt;br&gt;";
+    } elseif ($grade >= 80) {
+        echo "Grade: B (Good job!)&lt;br&gt;";
+    } elseif ($grade >= 70) {
+        echo "Grade: C (Satisfactory)&lt;br&gt;";
+    } elseif ($grade >= 60) {
+        echo "Grade: D (Needs improvement)&lt;br&gt;";
+    } else {
+        echo "Grade: F (Failed)&lt;br&gt;";
+        echo "Please retake the course.&lt;br&gt;";
+    }
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Real-World Example: Weather Advisory System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $temperature = 95;
+    $humidity = 80;
+    $windSpeed = 25;
+    $isRaining = false;
+    
+    echo "Weather Conditions:&lt;br&gt;";
+    echo "Temperature: {$temperature}°F&lt;br&gt;";
+    echo "Humidity: {$humidity}%&lt;br&gt;";
+    echo "Wind Speed: {$windSpeed} mph&lt;br&gt;";
+    echo "Rain: " . ($isRaining ? "Yes" : "No") . "&lt;br&gt;&lt;br&gt;";
+    
+    // Weather advisory logic
+    if ($temperature >= 100) {
+        echo "🚨 EXTREME HEAT WARNING!&lt;br&gt;";
+        echo "Stay indoors, stay hydrated, avoid outdoor activities.&lt;br&gt;";
+    } elseif ($temperature >= 90) {
+        echo "🌡️ HEAT ADVISORY&lt;br&gt;";
+        echo "Limit outdoor activities, drink plenty of water.&lt;br&gt;";
+    } elseif ($temperature <= 32) {
+        echo "❄️ FREEZING TEMPERATURE WARNING&lt;br&gt;";
+        echo "Bundle up, avoid prolonged exposure.&lt;br&gt;";
+    } elseif ($temperature <= 40) {
+        echo "🥶 COLD WEATHER ADVISORY&lt;br&gt;";
+        echo "Wear warm clothing, limit time outdoors.&lt;br&gt;";
+    }
+    
+    if ($windSpeed >= 30) {
+        echo "💨 HIGH WIND WARNING&lt;br&gt;";
+        echo "Secure loose objects, avoid high areas.&lt;br&gt;";
+    } elseif ($windSpeed >= 20) {
+        echo "🌪️ WIND ADVISORY&lt;br&gt;";
+        echo "Be cautious of strong winds.&lt;br&gt;";
+    }
+    
+    if ($humidity >= 90 && $temperature >= 80) {
+        echo "💧 HIGH HUMIDITY WARNING&lt;br&gt;";
+        echo "Heat index is very high. Take extra precautions.&lt;br&gt;";
+    }
+    
+    if ($isRaining && $windSpeed >= 15) {
+        echo "🌧️ STORM CONDITIONS&lt;br&gt;";
+        echo "Heavy rain with strong winds. Seek shelter.&lt;br&gt;";
+    }
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Switch Statements" duration="5">
+      <p>Switch statements are useful when you have multiple possible values for a single variable.</p>
+      
+      <h2 is-upgraded>Basic Switch Structure</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $dayOfWeek = "Monday";
+    
+    switch ($dayOfWeek) {
+        case "Monday":
+            echo "Start of the work week!&lt;br&gt;";
+            break;
+        case "Tuesday":
+        case "Wednesday":
+        case "Thursday":
+            echo "Middle of the work week.&lt;br&gt;";
+            break;
+        case "Friday":
+            echo "TGIF! Weekend is almost here!&lt;br&gt;";
+            break;
+        case "Saturday":
+        case "Sunday":
+            echo "Weekend! Time to relax!&lt;br&gt;";
+            break;
+        default:
+            echo "Invalid day of the week.&lt;br&gt;";
+    }
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Real-World Example: Payment Processing System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $paymentMethod = "credit_card";
+    $amount = 99.99;
+    
+    echo "Processing payment of $" . number_format($amount, 2) . "&lt;br&gt;";
+    echo "Payment method: $paymentMethod&lt;br&gt;&lt;br&gt;";
+    
+    switch ($paymentMethod) {
+        case "credit_card":
+            $processingFee = $amount * 0.025;  // 2.5% fee
+            $processingTime = "2-3 business days";
+            echo "💳 Credit Card Payment&lt;br&gt;";
+            echo "Processing fee: $" . number_format($processingFee, 2) . "&lt;br&gt;";
+            echo "Processing time: $processingTime&lt;br&gt;";
+            break;
+            
+        case "debit_card":
+            $processingFee = $amount * 0.015;  // 1.5% fee
+            $processingTime = "1-2 business days";
+            echo "💳 Debit Card Payment&lt;br&gt;";
+            echo "Processing fee: $" . number_format($processingFee, 2) . "&lt;br&gt;";
+            echo "Processing time: $processingTime&lt;br&gt;";
+            break;
+            
+        case "paypal":
+            $processingFee = $amount * 0.029 + 0.30;  // 2.9% + $0.30
+            $processingTime = "Instant";
+            echo "📱 PayPal Payment&lt;br&gt;";
+            echo "Processing fee: $" . number_format($processingFee, 2) . "&lt;br&gt;";
+            echo "Processing time: $processingTime&lt;br&gt;";
+            break;
+            
+        case "bank_transfer":
+            $processingFee = 0;  // No fee
+            $processingTime = "3-5 business days";
+            echo "🏦 Bank Transfer&lt;br&gt;";
+            echo "Processing fee: $" . number_format($processingFee, 2) . "&lt;br&gt;";
+            echo "Processing time: $processingTime&lt;br&gt;";
+            break;
+            
+        default:
+            echo "❌ Invalid payment method.&lt;br&gt;";
+            echo "Please select a valid payment option.&lt;br&gt;";
+            break;
+    }
+    
+    if (isset($processingFee) && isset($processingTime)) {
+        $totalAmount = $amount + $processingFee;
+        echo "&lt;br&gt;Total amount (including fees): $" . number_format($totalAmount, 2) . "&lt;br&gt;";
+    }
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Ternary Operators" duration="4">
+      <p>Ternary operators provide a concise way to write simple if-else statements.</p>
+      
+      <h2 is-upgraded>Basic Ternary Syntax</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $age = 20;
+    $status = ($age >= 18) ? "adult" : "minor";
+    
+    echo "Age: $age&lt;br&gt;";
+    echo "Status: $status&lt;br&gt;";
+    
+    // Nested ternary (use sparingly)
+    $grade = 85;
+    $letterGrade = ($grade >= 90) ? "A" : 
+                   ($grade >= 80) ? "B" : 
+                   ($grade >= 70) ? "C" : 
+                   ($grade >= 60) ? "D" : "F";
+    
+    echo "Grade: $grade = $letterGrade&lt;br&gt;";
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Real-World Example: User Interface Messages</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $userRole = "admin";
+    $isActive = true;
+    $lastLogin = "2024-01-15";
+    
+    // Dynamic welcome message
+    $welcomeMessage = ($userRole === "admin") ? 
+        "Welcome, Administrator!" : 
+        "Welcome, User!";
+    
+    // Status indicator
+    $statusColor = $isActive ? "green" : "red";
+    $statusText = $isActive ? "Active" : "Inactive";
+    
+    // Last login message
+    $daysSinceLogin = (strtotime('now') - strtotime($lastLogin)) / (60 * 60 * 24);
+    $loginMessage = ($daysSinceLogin <= 1) ? 
+        "You logged in recently" : 
+        "Last login was " . round($daysSinceLogin) . " days ago";
+    
+    echo "&lt;div style='color: $statusColor;'&gt;$welcomeMessage&lt;/div&gt;";
+    echo "&lt;div&gt;Status: &lt;span style='color: $statusColor;'&gt;$statusText&lt;/span&gt;&lt;/div&gt;";
+    echo "&lt;div&gt;$loginMessage&lt;/div&gt;";
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Real-World Applications" duration="8">
+      <p>Now let's see how conditionals and booleans are used in real-world scenarios!</p>
+      
+      <h2 is-upgraded>Example 1: User Access Control System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // User data (in real app, this would come from database)
+    $user = [
+        "id" => 123,
+        "username" => "john_doe",
+        "role" => "moderator",
+        "isActive" => true,
+        "lastLogin" => "2024-01-27 10:30:00",
+        "permissions" => ["read", "write", "moderate"]
+    ];
+    
+    $requestedAction = "delete_user";
+    $targetUserId = 456;
+    
+    echo "&lt;h3&gt;User Access Control System&lt;/h3&gt;";
+    echo "User: {$user['username']}&lt;br&gt;";
+    echo "Role: {$user['role']}&lt;br&gt;";
+    echo "Status: " . ($user['isActive'] ? "Active" : "Inactive") . "&lt;br&gt;&lt;br&gt;";
+    
+    // Check if user can perform the requested action
+    $canPerformAction = false;
+    $reason = "";
+    
+    if (!$user['isActive']) {
+        $reason = "User account is inactive";
+    } elseif ($requestedAction === "delete_user") {
+        if ($user['role'] === "admin") {
+            $canPerformAction = true;
+            $reason = "Admin has full permissions";
+        } elseif ($user['role'] === "moderator" && in_array("moderate", $user['permissions'])) {
+            $canPerformAction = true;
+            $reason = "Moderator has moderate permissions";
+        } else {
+            $reason = "Insufficient permissions for this action";
+        }
+    } elseif ($requestedAction === "read_data") {
+        if (in_array("read", $user['permissions'])) {
+            $canPerformAction = true;
+            $reason = "User has read permissions";
+        } else {
+            $reason = "No read permissions";
+        }
+    }
+    
+    // Display result
+    if ($canPerformAction) {
+        echo "✅ Action: $requestedAction&lt;br&gt;";
+        echo "✅ Target User ID: $targetUserId&lt;br&gt;";
+        echo "✅ Status: Approved&lt;br&gt;";
+        echo "✅ Reason: $reason&lt;br&gt;";
+    } else {
+        echo "❌ Action: $requestedAction&lt;br&gt;";
+        echo "❌ Target User ID: $targetUserId&lt;br&gt;";
+        echo "❌ Status: Denied&lt;br&gt;";
+        echo "❌ Reason: $reason&lt;br&gt;";
+    }
+?&gt;</code></pre>
+      
+      <h2 is-upgraded>Example 2: E-commerce Inventory Management</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Product inventory (in real app, this would come from database)
+    $products = [
+        [
+            "id" => 1,
+            "name" => "Gaming Laptop",
+            "price" => 1299.99,
+            "stock" => 5,
+            "category" => "electronics",
+            "isOnSale" => true,
+            "saleDiscount" => 0.15
+        ],
+        [
+            "id" => 2,
+            "name" => "Wireless Mouse",
+            "price" => 49.99,
+            "stock" => 0,
+            "category" => "electronics",
+            "isOnSale" => false,
+            "saleDiscount" => 0
+        ],
+        [
+            "id" => 3,
+            "name" => "Coffee Mug",
+            "price" => 12.99,
+            "stock" => 25,
+            "category" => "home",
+            "isOnSale" => false,
+            "saleDiscount" => 0
+        ]
+    ];
+    
+    echo "&lt;h3&gt;Inventory Management System&lt;/h3&gt;";
+    
+    foreach ($products as $product) {
+        echo "&lt;div style='border: 1px solid #ddd; padding: 10px; margin: 10px 0;'&gt;";
+        echo "&lt;h4&gt;{$product['name']}&lt;/h4&gt;";
+        echo "Price: $" . number_format($product['price'], 2) . "&lt;br&gt;";
+        
+        // Stock status
+        if ($product['stock'] === 0) {
+            echo "&lt;span style='color: red;'&gt;❌ Out of Stock&lt;/span&gt;&lt;br&gt;";
+        } elseif ($product['stock'] <= 5) {
+            echo "&lt;span style='color: orange;'&gt;⚠️ Low Stock ({$product['stock']} remaining)&lt;/span&gt;&lt;br&gt;";
+        } else {
+            echo "&lt;span style='color: green;'&gt;✅ In Stock ({$product['stock']} available)&lt;/span&gt;&lt;br&gt;";
+        }
+        
+        // Sale information
+        if ($product['isOnSale']) {
+            $salePrice = $product['price'] * (1 - $product['saleDiscount']);
+            $savings = $product['price'] - $salePrice;
+            echo "&lt;span style='color: red; font-weight: bold;'&gt;🔥 ON SALE!&lt;/span&gt;&lt;br&gt;";
+            echo "Sale Price: $" . number_format($salePrice, 2) . "&lt;br&gt;";
+            echo "You Save: $" . number_format($savings, 2) . "&lt;br&gt;";
+        }
+        
+        // Category-specific recommendations
+        switch ($product['category']) {
+            case "electronics":
+                if ($product['price'] > 1000) {
+                    echo "💳 Consider financing options&lt;br&gt;";
+                }
+                if ($product['stock'] <= 3) {
+                    echo "⚡ Limited quantity - Order soon!&lt;br&gt;";
+                }
+                break;
+            case "home":
+                if ($product['stock'] >= 20) {
+                    echo "🏠 Great for home improvement projects&lt;br&gt;";
+                }
+                break;
+        }
+        
+        echo "&lt;/div&gt;";
+    }
+?&gt;</code></pre>
+    </google-codelab-step>
+
+    <google-codelab-step label="Next Steps" duration="2">
+      <h2 is-upgraded>What you've learned</h2>
+      <p>Congratulations! You've successfully mastered PHP conditionals and booleans. Here's what you've accomplished:</p>
+      <ul>
+        <li>Understanding boolean values and logical expressions</li>
+        <li>Using if, else if, and else statements effectively</li>
+        <li>Working with switch statements for multiple conditions</li>
+        <li>Using ternary operators for concise conditionals</li>
+        <li>Applying conditionals to real-world scenarios</li>
+        <li>Building practical applications with decision logic</li>
+      </ul>
+      
+      <h2 is-upgraded>Resources</h2>
+      <ul>
+        <li><a href="https://laracasts.com/series/php-for-beginners-2023-edition/episodes/5" target="_blank">Laracasts PHP for Beginners - Episode 5</a></li>
+        <li><a href="https://www.php.net/manual/en/language.control-structures.php" target="_blank">Official PHP Control Structures Documentation</a></li>
+      </ul>
+      
+      <p><strong>Happy coding with PHP conditionals! 🚀✨</strong></p>
+    </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+</body>
+</html>
+
